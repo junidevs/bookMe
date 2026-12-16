@@ -1,0 +1,7 @@
+# gitleaks: the default rules, plus the local-only values that are meant to be in the repository.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local-only values: they work on localhost only (see docs/plan.md, P0 secrets)."
+paths = ['''^infra/k8s/local/''', '''^docs/''']

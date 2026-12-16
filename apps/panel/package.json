@@ -1,0 +1,27 @@
+{
+  "name": "@bookme/panel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt generate && node scripts/csp.ts",
+    "dev": "nuxt dev --port 3101 --host 127.0.0.1",
+    "postinstall": "nuxt prepare",
+    "typecheck": "vue-tsc --noEmit -p .",
+    "test": "node --test scripts/*.test.ts \"app/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@bookme/contracts": "workspace:*",
+    "@bookme/i18n": "workspace:*",
+    "@bookme/ui": "workspace:*",
+    "@fontsource-variable/hanken-grotesk": "catalog:",
+    "nuxt": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@bookme/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

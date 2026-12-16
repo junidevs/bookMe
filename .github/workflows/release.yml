@@ -1,0 +1,70 @@
+# release-please keeps a version and a changelog for every part. When its pull request is merged,
+# only the parts it released get new images.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      paths: ${{ steps.release.outputs.paths_released }}
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  images:
+    needs: [release-please]
+    if: needs.release-please.outputs.paths != '' && needs.release-please.outputs.paths != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+      # arm64 for Graviton: the build stages run natively ($BUILDPLATFORM), QEMU runs only the
+      # few RUN steps of the final stages.
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push the released images
+        env:
+          PATHS_RELEASED: ${{ needs.release-please.outputs.paths }}
+          OWNER: ${{ github.repository_owner }}
+          PLATFORMS: linux/amd64,linux/arm64
+        run: |
+          registry="ghcr.io/${OWNER,,}/bookme"
+          node scripts/release-targets.ts | while read -r target version; do
+            echo "::group::$target $version"
+            REGISTRY="$registry" TAG="$version" docker buildx bake \
+              -f infra/docker/docker-bake.hcl --push --provenance=true --sbom=true "$target"
+            echo "::endgroup::"
+          done

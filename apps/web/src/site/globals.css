@@ -1,0 +1,540 @@
+/* Tokens (--bm-*) come from @bookme/ui and are inlined in the document head. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bm-page);
+  color: var(--bm-text);
+  font-family: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--bm-focus);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--bm-muted);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 18px;
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-accent);
+  color: var(--bm-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Header */
+
+.top {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  background: var(--bm-page);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.logo {
+  fill: var(--bm-accent);
+}
+
+.lang-switch {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: var(--bm-radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--bm-accent);
+}
+
+.lang-switch:hover {
+  background: var(--bm-tile);
+}
+
+/* Scene with the booking card */
+
+.hero {
+  position: relative;
+  min-height: 724px;
+  padding: 40px 0 40px 64px;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background: #1d625e;
+  overflow: hidden;
+}
+
+.scene-still,
+.scene-canvas,
+.model-still,
+.model-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The chair of the still sits where the live scene puts it: in the middle of what the card leaves. */
+.scene-still {
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+.scene-canvas,
+.model-canvas {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.scene[data-mode='live'] .scene-canvas,
+.model[data-mode='live'] .model-canvas {
+  opacity: 1;
+}
+
+.scene-time {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scene[data-mode='live'] .scene-time {
+  opacity: 1;
+}
+
+.scene-time-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.scene-time-pill {
+  display: block;
+  padding: 6px 14px;
+  border-radius: var(--bm-radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b2422;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px));
+  box-shadow: 0 8px 18px -10px rgba(5, 32, 30, 0.6);
+}
+
+.card {
+  position: relative;
+  width: 448px;
+  max-width: 100%;
+  padding: 30px 32px;
+  border-radius: var(--bm-radius-card);
+  background: var(--bm-page);
+  color: var(--bm-text);
+  box-shadow: var(--bm-shadow-card);
+}
+
+.card-title {
+  font-size: 40px;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+}
+
+.card bookme-calendar,
+.card bookme-booking-form {
+  display: block;
+  min-height: 200px;
+}
+
+/* Strip under the scene */
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 48px;
+  padding: 28px 64px;
+  background: var(--bm-section);
+}
+
+.strip-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.strip-average {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip-stars {
+  letter-spacing: 2px;
+}
+
+.strip-quote {
+  margin: 0;
+  flex: 1 1 320px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.strip-quote p {
+  font-size: 18px;
+}
+
+.strip-hours {
+  font-weight: 600;
+}
+
+/* Next free slots and the model */
+
+.explore {
+  display: grid;
+  grid-template-columns: 468px minmax(0, 1fr);
+  gap: 48px;
+  padding: 56px 64px;
+}
+
+.next-slots h2 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.next-list,
+.next-times,
+.pins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.next-service {
+  padding: 18px 20px;
+  border-radius: var(--bm-radius-tile);
+  background: var(--bm-tile);
+}
+
+.next-service + .next-service {
+  margin-top: 10px;
+}
+
+.next-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.next-name {
+  font-weight: 600;
+  flex: 1;
+}
+
+.next-price {
+  color: var(--bm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.next-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--bm-field);
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-page);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.pill:hover {
+  border-color: var(--bm-accent);
+}
+
+.pill-day {
+  color: var(--bm-muted);
+}
+
+.pill-time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.explore-side {
+  display: grid;
+  gap: 40px;
+  align-content: start;
+}
+
+.model {
+  position: relative;
+  margin: 0;
+  min-height: 640px;
+  border-radius: var(--bm-radius-card);
+  background: var(--bm-section);
+  overflow: hidden;
+}
+
+.model-still {
+  object-fit: contain;
+  transition: opacity 0.6s;
+}
+
+.model[data-mode='live'] .model-still {
+  opacity: 0;
+}
+
+.model-canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.model-canvas:active {
+  cursor: grabbing;
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.pin[data-active] {
+  z-index: 1;
+}
+
+.pin-button {
+  display: block;
+  transform: translate(-50%, calc(-100% - 6px));
+  transition: transform 0.2s;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-pin);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -8px rgba(5, 32, 30, 0.6);
+}
+
+.pin-price {
+  display: none;
+}
+
+.pin[data-active] .pin-price {
+  display: inline;
+}
+
+.pin[data-active] .pin-button {
+  transform: translate(-50%, calc(-100% - 14px));
+}
+
+.model-turn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.model-hint {
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.turn-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--bm-field);
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-page);
+  color: var(--bm-text);
+  cursor: pointer;
+}
+
+.turn-button:hover {
+  border-color: var(--bm-accent);
+}
+
+.turn-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reviews bookme-reviews {
+  display: block;
+}
+
+.foot {
+  padding: 24px 64px 40px;
+  font-size: 14px;
+}
+
+/* Phone and small tablet */
+
+@media (max-width: 900px) {
+  .top {
+    padding: 0 12px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 302px 12px 0;
+  }
+
+  .scene {
+    bottom: auto;
+    height: 330px;
+  }
+
+  .scene-still {
+    object-position: 76% 50%;
+  }
+
+  .card {
+    width: 100%;
+    padding: 24px 20px;
+  }
+
+  .card-title {
+    font-size: 32px;
+  }
+
+  .strip {
+    margin-top: 28px;
+    padding: 24px 16px;
+    gap: 12px 24px;
+  }
+
+  .explore {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 12px;
+    gap: 32px;
+  }
+
+  .explore-side {
+    display: contents;
+  }
+
+  .model {
+    order: -1;
+    min-height: 400px;
+  }
+
+  .reviews {
+    order: 1;
+  }
+
+  .pin-button {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  /* The middle pin stands higher, so neighbouring labels never overlap on a narrow model. */
+  .pin:nth-child(2) .pin-button {
+    transform: translate(-50%, calc(-100% - 56px));
+  }
+
+  .model-hint {
+    display: none;
+  }
+
+  .foot {
+    padding: 16px 12px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

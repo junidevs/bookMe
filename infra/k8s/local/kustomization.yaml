@@ -1,0 +1,50 @@
+# The whole system on a laptop: base plus what production gets from AWS (Postgres, sign-in) and
+# the foreign demo page. `pnpm start` applies this through .generated/, which sets the ports and
+# the image tags it has just built.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bookme
+resources:
+  - ../base
+  - postgres.yaml
+  - dev-idp.yaml
+  - embed.yaml
+  - network-policies.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: bookme
+patches:
+  - target:
+      kind: Ingress
+    patch: |-
+      - op: add
+        path: /spec/ingressClassName
+        value: traefik
+configMapGenerator:
+  - name: bookme-urls
+    literals:
+      - PUBLIC_URL=http://localhost:8080
+      - OIDC_ISSUER=http://localhost:8080/idp
+      - OIDC_INTERNAL_URL=http://dev-idp:4000/idp
+      - IDP_ISSUER=http://localhost:8080/idp
+      - IDP_REDIRECT_URIS=http://localhost:8080/api/auth/callback
+      # Pods of k3s (10.42/16): Traefik and the page's server. NetworkPolicy lets only those two
+      # reach the API, so no other pod can claim a client address.
+      - TRUST_PROXY=10.42.0.0/16
+      # Behind k3d's load balancer every browser on this laptop has the same address, so the e2e
+      # suite in four browsers would share one budget. Production keeps the defaults (120 and 10).
+      - RATE_LIMIT_PER_MINUTE=1200
+      - RATE_LIMIT_STRICT_PER_MINUTE=120
+  - name: embed-origin
+    files:
+      - origin.conf
+# Plain-text secrets are allowed only here. They open nothing outside this laptop: the database
+# is reachable only inside the cluster, and dev-idp refuses any issuer that is not localhost.
+secretGenerator:
+  - name: postgres
+    literals:
+      - password=bookme-local-only
+  - name: api-secrets
+    literals:
+      - DATABASE_URL=postgres://bookme:bookme-local-only@postgres:5432/bookme
+      - OIDC_CLIENT_SECRET=local-only-client-secret-dev-idp

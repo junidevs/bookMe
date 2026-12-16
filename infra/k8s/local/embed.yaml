@@ -1,0 +1,71 @@
+# A foreign page with the widgets, on its own port (8081 through k3d's load balancer).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: embed
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: embed
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nginx
+          image: bookme/embed
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: origin
+              mountPath: /etc/nginx/embed
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi
+        - name: origin
+          configMap:
+            name: embed-origin
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: embed
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: embed
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      nodePort: 30081

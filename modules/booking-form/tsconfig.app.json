@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": [], "noEmit": false, "rewriteRelativeImportExtensions": true },
+  "files": ["src/main.ts"],
+  "include": ["src/env.d.ts"]
+}

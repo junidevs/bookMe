@@ -1,0 +1,32 @@
+{
+  "name": "@bookme/reviews",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test:browser": "vitest run"
+  },
+  "dependencies": {
+    "@bookme/contracts": "workspace:*",
+    "@bookme/i18n": "workspace:*",
+    "@bookme/widget-kit": "workspace:*",
+    "svelte": "catalog:"
+  },
+  "devDependencies": {
+    "@bookme/tsconfig": "workspace:*",
+    "@bookme/ui": "workspace:*",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "msw": "catalog:",
+    "playwright": "catalog:",
+    "svelte-check": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

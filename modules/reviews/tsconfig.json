@@ -1,0 +1,5 @@
+{
+  "extends": "@bookme/tsconfig/dom.json",
+  "compilerOptions": { "types": ["node", "svelte"] },
+  "include": ["src", "test", "vite.config.ts", "vitest.config.ts"]
+}

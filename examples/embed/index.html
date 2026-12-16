@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dzielnica Pięknie: fryzjer na Mokotowie</title>
+    <link rel="stylesheet" href="./site.css" />
+    <!-- The only thing a site adds to get bookMe: one script. -->
+    <script
+      type="module"
+      src="http://localhost:8080/mfe/loader/v1/loader.js"
+      data-api="http://localhost:8080"
+    ></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="kicker">Dzielnica Pięknie · lokalny przewodnik</p>
+      <h1>Gdzie się ostrzyc na Mokotowie</h1>
+    </header>
+    <main>
+      <article>
+        <p class="lead">
+          Studio Fala przy Puławskiej to mały salon z zieloną ścianą i trzema fotelami. Termin
+          zarezerwujesz bez wychodzenia z tej strony.
+        </p>
+        <section class="booking" aria-labelledby="booking-title">
+          <h2 id="booking-title">Zarezerwuj w Studio Fala</h2>
+          <div class="grid">
+            <bookme-calendar business="fala" lang="pl"></bookme-calendar>
+            <bookme-booking-form business="fala" lang="pl" loading="eager"></bookme-booking-form>
+          </div>
+        </section>
+        <section aria-label="Opinie o Studio Fala">
+          <bookme-reviews business="fala" lang="pl"></bookme-reviews>
+        </section>
+      </article>
+    </main>
+    <footer>
+      Ta strona nie należy do bookMe. Widgety dopasowują się do jej koloru i zaokrągleń.
+    </footer>
+  </body>
+</html>
