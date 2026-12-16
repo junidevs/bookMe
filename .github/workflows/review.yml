@@ -32,7 +32,7 @@ jobs:
           KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -n "$KEY" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "No ANTHROPIC_API_KEY: skipping the review."; fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: steps.key.outputs.present == 'true'
         with:
           # The base branch, not the pull request: a pull request must not be able to change the
