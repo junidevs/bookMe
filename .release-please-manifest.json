@@ -1,14 +1,14 @@
 {
-  "apps/api": "0.1.0",
-  "apps/web": "0.1.0",
-  "apps/panel": "0.1.0",
-  "apps/dev-idp": "0.1.0",
-  "modules/calendar": "1.0.0",
-  "modules/booking-form": "1.0.0",
-  "modules/reviews": "1.0.0",
-  "modules/loader": "1.0.0",
-  "packages/ui": "1.0.0",
-  "packages/contracts": "0.1.0",
-  "packages/i18n": "0.1.0",
-  "packages/widget-kit": "1.0.0"
+  "apps/api": "0.2.0",
+  "apps/web": "0.2.0",
+  "apps/panel": "0.2.0",
+  "apps/dev-idp": "0.2.0",
+  "modules/calendar": "1.1.0",
+  "modules/booking-form": "1.1.0",
+  "modules/reviews": "1.1.0",
+  "modules/loader": "1.1.0",
+  "packages/ui": "1.1.0",
+  "packages/contracts": "0.2.0",
+  "packages/i18n": "0.2.0",
+  "packages/widget-kit": "1.1.0"
 }
