@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: booking-form-
+resources:
+  - ../../module
+labels:
+  - pairs:
+      app.kubernetes.io/name: booking-form
+      app.kubernetes.io/component: module
+    includeSelectors: true
+images:
+  - name: bookme/module
+    newName: bookme/booking-form
+    newTag: local

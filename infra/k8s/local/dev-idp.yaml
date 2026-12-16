@@ -1,0 +1,85 @@
+# The pretend sign-in server. It refuses to start unless its issuer is on localhost.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-idp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dev-idp
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dev-idp
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: dev-idp
+          image: bookme/dev-idp
+          ports:
+            - name: http
+              containerPort: 4000
+          env:
+            - name: PORT
+              value: '4000'
+            - name: IDP_CLIENT_ID
+              value: bookme-panel
+            - name: IDP_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: OIDC_CLIENT_SECRET
+          envFrom:
+            - configMapRef:
+                name: bookme-urls
+          readinessProbe:
+            httpGet:
+              path: /idp/.well-known/openid-configuration
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-idp
+spec:
+  selector:
+    app.kubernetes.io/name: dev-idp
+  ports:
+    - name: http
+      port: 4000
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-idp
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /idp
+            pathType: Prefix
+            backend:
+              service:
+                name: dev-idp
+                port:
+                  name: http

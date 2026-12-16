@@ -1,0 +1,15 @@
+{
+  "extends": "@bookme/tsconfig/dom.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "erasableSyntaxOnly": false,
+    "useDefineForClassFields": false,
+    "types": ["node"]
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "include": ["src", "test", "scripts", "vitest.config.ts"]
+}

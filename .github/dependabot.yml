@@ -1,0 +1,60 @@
+# Weekly, in groups, and never a release younger than four days.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 4
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      angular:
+        patterns: ['@angular/*', 'rxjs']
+      nestjs:
+        patterns: ['@nestjs/*', 'reflect-metadata']
+      sentry:
+        patterns: ['@sentry/*']
+      vue-nuxt:
+        patterns: ['nuxt', 'vue', 'vue-tsc']
+      react-next:
+        patterns: ['next', 'react', 'react-dom', '@types/react']
+      three:
+        patterns: ['three', '@types/three']
+      testing:
+        patterns: ['vitest', '@vitest/*', 'playwright', '@axe-core/*', 'msw']
+      tooling:
+        patterns:
+          ['turbo', 'vite', 'typescript', 'oxlint', 'oxfmt', 'husky', 'svelte-check', '@types/node']
+      everything-else:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/*']
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 4
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: docker
+    directory: /infra/docker
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 4
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      images:
+        patterns: ['*']

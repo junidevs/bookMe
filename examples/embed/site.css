@@ -1,0 +1,60 @@
+/* A foreign site with its own look: serif type, a plum accent and square corners. */
+:root {
+  --site-ink: #2b1d26;
+  --site-paper: #fbf7f2;
+  --site-plum: #7a2457;
+  /* bookMe widgets follow these two. */
+  --bookme-accent: var(--site-plum);
+  --bookme-radius: 4px;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font:
+    18px/1.6 Georgia,
+    'Times New Roman',
+    serif;
+}
+.masthead,
+main,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: var(--site-plum);
+}
+h1 {
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.05;
+  margin: 0;
+}
+.lead {
+  font-size: 21px;
+  max-width: 40em;
+}
+.booking {
+  margin: 40px 0;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e7dccf;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 32px;
+  align-items: start;
+}
+footer {
+  font-size: 14px;
+  color: #6b5862;
+}

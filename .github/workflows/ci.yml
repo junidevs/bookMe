@@ -1,0 +1,224 @@
+# Pull requests: names, then build, types and tests of the changed packages and what depends on
+# them on Linux, Windows and macOS; tests in real browsers; the whole system in Chromium, Firefox
+# and WebKit, on an Android phone and an iPhone; finally the images on a k3d cluster with the same
+# end-to-end tests.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+  # Changed packages and their dependents on a pull request, everything on main.
+  TURBO_FILTER: ${{ github.event_name == 'pull_request' && format('...[origin/{0}]', github.base_ref) || '*' }}
+
+jobs:
+  names:
+    name: Names and pinned actions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          # Nothing is installed here, so there is no pnpm store to cache.
+          package-manager-cache: false
+      - name: Pull request title, branch and commits
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node scripts/check-names.ts pr "$TITLE"
+          node scripts/check-names.ts branch "$BRANCH"
+          for commit in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            node scripts/check-names.ts commit "$RUNNER_TEMP/message"
+          done
+      - name: Every action is pinned to a SHA
+        run: node scripts/pin-actions.ts --check
+
+  check:
+    name: Build, types and tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Lint and format
+        run: pnpm lint && pnpm format:check
+      - name: Root types and script tests
+        run: pnpm typecheck:root && pnpm test:scripts
+      - name: Build, types and tests
+        shell: bash
+        run: pnpm turbo run build typecheck test --filter="$TURBO_FILTER"
+      # What users download: widgets on other sites and three.js on the booking page.
+      - name: Size budgets
+        if: matrix.os == 'ubuntu-24.04'
+        run: pnpm budgets
+
+  browser:
+    name: Components in browsers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Browsers
+        run: pnpm --filter @bookme/e2e exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm turbo run test:browser --filter="$TURBO_FILTER"
+        env:
+          # Widgets run on other sites in every engine: test them in all three.
+          BOOKME_TEST_BROWSERS: chromium,firefox,webkit
+
+  integration:
+    name: API on Postgres
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: booking
+          POSTGRES_PASSWORD: booking
+          POSTGRES_DB: booking_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U booking" --health-interval 2s --health-timeout 2s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://booking:booking@localhost:5432/booking_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm turbo run test:integration --filter="$TURBO_FILTER"
+
+  coverage:
+    name: Test coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: booking
+          POSTGRES_PASSWORD: booking
+          POSTGRES_DB: booking_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U booking" --health-interval 2s --health-timeout 2s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://booking:booking@localhost:5432/booking_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Browser
+        run: pnpm --filter @bookme/e2e exec playwright install --with-deps chromium
+      - run: pnpm turbo run build
+      # Every package against its floor (scripts/coverage.ts); the table goes to the run summary.
+      - name: Coverage
+        run: |
+          set -o pipefail
+          pnpm coverage | tee coverage.txt
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f coverage.txt ]; then
+            { echo '## Test coverage'; grep '^|' coverage.txt; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  e2e:
+    name: End to end (${{ matrix.project }})
+    # No `needs`: it builds by itself, and the slowest system of `check` (macOS) would hold the
+    # most telling tests back by several minutes.
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, mobile, iphone]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Browser
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          browser="$PROJECT"
+          case "$browser" in mobile) browser=chromium ;; iphone) browser=webkit ;; esac
+          pnpm --filter @bookme/e2e exec playwright install --with-deps "$browser"
+      - run: pnpm build
+      # Starts Postgres in Docker and the built apps (scripts/dev.ts --built); Chromium gets a
+      # software WebGL, so the 3D scene runs without a GPU.
+      - name: Tests
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: pnpm test:e2e --project="$PROJECT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: playwright-${{ matrix.project }}
+          path: e2e/playwright-report
+          retention-days: 7
+
+  cluster:
+    name: Images on k3d
+    needs: [e2e]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # The same command as on a laptop: images, cluster, deployment, migrations, demo data.
+      - name: pnpm start
+        run: node scripts/start.ts
+      - uses: ./.github/actions/setup
+      - name: Browser
+        run: pnpm --filter @bookme/e2e exec playwright install --with-deps chromium
+      - name: End to end on the cluster
+        env:
+          E2E_BASE_URL: http://localhost:8080
+        run: pnpm test:e2e --project=chromium --project=mobile
+      - name: Data survives a second start
+        run: node scripts/start.ts
+      - name: Pods
+        if: failure()
+        run: |
+          kubectl=$(find .tools -maxdepth 1 -name 'kubectl-*' | head -n 1)
+          "$kubectl" --kubeconfig .tools/kubeconfig -n bookme get pods,events

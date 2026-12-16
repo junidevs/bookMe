@@ -1,0 +1,32 @@
+{
+  "name": "@bookme/widget-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./build": "./build/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test:browser": "vitest run"
+  },
+  "dependencies": {
+    "@bookme/contracts": "workspace:*",
+    "@bookme/i18n": "workspace:*",
+    "@bookme/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@bookme/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "catalog:"
+  }
+}

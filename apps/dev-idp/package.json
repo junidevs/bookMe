@@ -1,0 +1,28 @@
+{
+  "name": "@bookme/dev-idp",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    "./idp": "./src/idp.ts"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/main.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@bookme/i18n": "workspace:*",
+    "oidc-provider": "catalog:"
+  },
+  "devDependencies": {
+    "@bookme/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/oidc-provider": "catalog:",
+    "typescript": "catalog:"
+  }
+}

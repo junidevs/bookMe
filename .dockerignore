@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/.next
+**/.nuxt
+**/.output
+**/.turbo
+**/coverage
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+.git
+.tools
+.husky

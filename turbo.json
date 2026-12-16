@@ -1,0 +1,32 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": ["packages/tsconfig/*.json"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", ".output/**"],
+      "env": ["NEXT_PUBLIC_*", "NUXT_PUBLIC_*", "BOOKME_*"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "test:browser": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["BOOKME_TEST_BROWSERS"],
+      "cache": false
+    },
+    "test:integration": {
+      "dependsOn": ["^build"],
+      "env": ["TEST_DATABASE_URL"],
+      "cache": false
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@bookme/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev --port 3102 --hostname 127.0.0.1",
+    "start": "next start",
+    "typecheck": "tsc -p .",
+    "scene:images": "node scripts/scene-images.ts",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@bookme/contracts": "workspace:*",
+    "@bookme/i18n": "workspace:*",
+    "@bookme/ui": "workspace:*",
+    "@fontsource-variable/hanken-grotesk": "catalog:",
+    "@sentry/nextjs": "catalog:",
+    "@t3-oss/env-core": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "three": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@bookme/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/three": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:"
+  }
+}

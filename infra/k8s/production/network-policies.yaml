@@ -1,0 +1,41 @@
+# Production: replace the ranges with the real ones (see docs/aws.md).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: from-ingress
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [web, panel, api, ui, loader, calendar, booking-form, reviews]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        # The load balancer's subnets (ALB in IP mode sends straight to pods).
+        - ipBlock:
+            cidr: 10.0.0.0/16
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api
+  policyTypes: [Egress]
+  egress:
+    # The database (RDS) in the private subnets.
+    - to:
+        - ipBlock:
+            cidr: 10.0.0.0/16
+      ports:
+        - { protocol: TCP, port: 5432 }
+    # The sign-in provider and Sentry, over HTTPS only, never to private ranges.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16]
+      ports:
+        - { protocol: TCP, port: 443 }

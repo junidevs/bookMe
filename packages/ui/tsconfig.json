@@ -1,0 +1,5 @@
+{
+  "extends": "@bookme/tsconfig/dom.json",
+  "compilerOptions": { "useDefineForClassFields": false },
+  "include": ["src", "test", "vite.config.ts", "vitest.config.ts"]
+}
