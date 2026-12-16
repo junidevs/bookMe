@@ -1,0 +1,31 @@
+{
+  "name": "@bookme/calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "typecheck": "tsc -p .",
+    "test:browser": "vitest run"
+  },
+  "dependencies": {
+    "@bookme/contracts": "workspace:*",
+    "@bookme/i18n": "workspace:*",
+    "@bookme/widget-kit": "workspace:*",
+    "solid-js": "catalog:"
+  },
+  "devDependencies": {
+    "@bookme/tsconfig": "workspace:*",
+    "@bookme/ui": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "msw": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-solid": "catalog:",
+    "vitest": "catalog:"
+  }
+}

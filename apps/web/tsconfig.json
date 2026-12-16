@@ -1,0 +1,9 @@
+{
+  "extends": "@bookme/tsconfig/dom.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node", "react"],
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["src", "scripts", "next.config.ts", ".next/types/**/*.ts"]
+}

@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# The panel is static files in nginx, like a module.
+namePrefix: panel-
+resources:
+  - ../../module
+labels:
+  - pairs:
+      app.kubernetes.io/name: panel
+    includeSelectors: true
+images:
+  - name: bookme/module
+    newName: bookme/panel
+    newTag: local

@@ -1,0 +1,87 @@
+packages:
+  - apps/*
+  - modules/*
+  - packages/*
+  - e2e
+engineStrict: true
+saveExact: true
+linkWorkspacePackages: false
+trustPolicy: no-downgrade
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  msw: false
+  sharp: false
+overrides:
+  minimatch@>=10.0.0 <11.0.8: 11.0.13
+  tar@<8.0.2: 8.1.8
+catalog:
+  # apps/web: Next i scena 3D
+  next: 16.5.1
+  react: 19.3.1
+  react-dom: 19.3.1
+  three: 0.187.0
+  '@fontsource-variable/hanken-grotesk': 5.3.1
+  # apps/panel: Nuxt
+  nuxt: 4.7.1
+  vue: 3.5.47
+  # apps/api: NestJS
+  '@nestjs/common': 12.6.3
+  '@nestjs/core': 12.6.3
+  '@nestjs/platform-fastify': 12.6.3
+  '@nestjs/throttler': 6.8.0
+  reflect-metadata: 0.2.2
+  postgres: 4.3.0
+  openid-client: 6.9.1
+  # apps/dev-idp
+  oidc-provider: 9.16.1
+  # modules/calendar: Solid
+  solid-js: 1.9.21
+  vite-plugin-solid: 2.11.17
+  # modules/booking-form: Angular (rxjs także dla NestJS)
+  '@angular/build': 22.3.1
+  '@angular/cli': 22.3.1
+  '@angular/common': 22.3.3
+  '@angular/compiler': 22.3.3
+  '@angular/compiler-cli': 22.3.3
+  '@angular/core': 22.3.3
+  '@angular/platform-browser': 22.3.3
+  rxjs: 7.8.2
+  # modules/reviews: Svelte
+  svelte: 5.61.0
+  '@sveltejs/vite-plugin-svelte': 7.3.3
+  # packages/ui
+  lit: 3.3.3
+  # walidacja danych i zmiennych środowiskowych
+  zod: 4.6.7
+  '@t3-oss/env-core': 0.13.11
+  # błędy na produkcji, po jednej paczce na środowisko
+  '@sentry/browser': 11.27.0
+  '@sentry/nestjs': 11.27.0
+  '@sentry/nextjs': 11.27.0
+  '@sentry/nuxt': 11.27.0
+  # testy
+  vitest: 5.1.2
+  '@vitest/browser-playwright': 5.1.2
+  '@vitest/coverage-v8': 5.1.2
+  playwright: 1.66.0
+  '@axe-core/playwright': 4.14.1
+  msw: 3.0.10
+  # budowanie i jakość kodu
+  turbo: 2.11.14
+  vite: 8.4.3
+  typescript: 6.0.3
+  svelte-check: 4.8.0
+  vue-tsc: 3.4.1
+  oxlint: 1.98.0
+  oxfmt: 0.83.0
+  husky: 9.1.7
+  # typy
+  '@types/node': 26.6.12
+  '@types/oidc-provider': 9.16.1
+  '@types/react': 19.3.3
+  '@types/three': 0.187.0

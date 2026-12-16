@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: loader-
+resources:
+  - ../../module
+labels:
+  - pairs:
+      app.kubernetes.io/name: loader
+      app.kubernetes.io/component: module
+    includeSelectors: true
+images:
+  - name: bookme/module
+    newName: bookme/loader
+    newTag: local

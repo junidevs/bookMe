@@ -1,0 +1,4 @@
+# Same targets as the Vite modules (cssTarget chrome123, firefox120, safari17.5).
+Chrome >= 123
+Firefox >= 120
+Safari >= 17.5

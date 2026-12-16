@@ -1,0 +1,42 @@
+{
+  "name": "@bookme/api",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "node ../../scripts/run-parallel.ts \"vite build --watch --mode development\" \"node --watch --env-file-if-exists=.env dist/main.js\"",
+    "start": "node dist/main.js",
+    "migrate": "node dist/migrate.js",
+    "seed": "node dist/seed.js",
+    "typecheck": "tsc -p .",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
+  },
+  "dependencies": {
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/platform-fastify": "catalog:",
+    "@nestjs/throttler": "catalog:",
+    "@sentry/nestjs": "catalog:",
+    "@t3-oss/env-core": "catalog:",
+    "openid-client": "catalog:",
+    "postgres": "catalog:",
+    "reflect-metadata": "catalog:",
+    "rxjs": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@bookme/contracts": "workspace:*",
+    "@bookme/dev-idp": "workspace:*",
+    "@bookme/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

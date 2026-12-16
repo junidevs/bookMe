@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: calendar-
+resources:
+  - ../../module
+labels:
+  - pairs:
+      app.kubernetes.io/name: calendar
+      app.kubernetes.io/component: module
+    includeSelectors: true
+images:
+  - name: bookme/module
+    newName: bookme/calendar
+    newTag: local
