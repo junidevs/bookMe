@@ -61,9 +61,9 @@ catalog:
   '@t3-oss/env-core': 0.13.11
   # errors in production, one package per environment
   '@sentry/browser': 11.27.0
-  '@sentry/nestjs': 11.27.0
-  '@sentry/nextjs': 11.27.0
-  '@sentry/nuxt': 11.27.0
+  '@sentry/nestjs': 11.28.0
+  '@sentry/nextjs': 11.28.0
+  '@sentry/nuxt': 11.28.0
   # tests
   vitest: 5.1.2
   '@vitest/browser-playwright': 5.1.2
