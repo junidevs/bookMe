@@ -30,9 +30,9 @@ catalog:
   nuxt: 4.7.1
   vue: 3.5.47
   # apps/api: NestJS
-  '@nestjs/common': 12.6.3
-  '@nestjs/core': 12.6.3
-  '@nestjs/platform-fastify': 12.6.3
+  '@nestjs/common': 12.7.2
+  '@nestjs/core': 12.7.2
+  '@nestjs/platform-fastify': 12.7.2
   '@nestjs/throttler': 6.8.0
   reflect-metadata: 0.2.2
   postgres: 4.3.0
