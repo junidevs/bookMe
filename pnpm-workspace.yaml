@@ -21,7 +21,7 @@ overrides:
   tar@<8.0.2: 8.1.8
 catalog:
   # apps/web: Next and the 3D scene
-  next: 16.5.1
+  next: 16.5.3
   react: 19.3.1
   react-dom: 19.3.1
   three: 0.187.0
@@ -83,5 +83,5 @@ catalog:
   # types
   '@types/node': 26.6.12
   '@types/oidc-provider': 9.16.1
-  '@types/react': 19.3.3
+  '@types/react': 19.3.4
   '@types/three': 0.187.0
