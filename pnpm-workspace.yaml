@@ -40,7 +40,7 @@ catalog:
   # apps/dev-idp
   oidc-provider: 9.16.1
   # modules/calendar: Solid
-  solid-js: 1.9.21
+  solid-js: 2.0.5
   vite-plugin-solid: 2.11.17
   # modules/booking-form: Angular (rxjs also for NestJS)
   '@angular/build': 22.3.1
@@ -52,7 +52,7 @@ catalog:
   '@angular/platform-browser': 22.3.3
   rxjs: 7.8.2
   # modules/reviews: Svelte
-  svelte: 5.61.0
+  svelte: 5.61.1
   '@sveltejs/vite-plugin-svelte': 7.3.3
   # packages/ui
   lit: 3.3.3
