@@ -70,7 +70,7 @@ catalog:
   '@vitest/coverage-v8': 5.1.2
   playwright: 1.66.0
   '@axe-core/playwright': 4.14.1
-  msw: 3.0.10
+  msw: 3.0.11
   # build and code quality
   turbo: 2.11.14
   vite: 8.4.3
