@@ -43,13 +43,13 @@ catalog:
   solid-js: 1.9.21
   vite-plugin-solid: 2.11.17
   # modules/booking-form: Angular (rxjs also for NestJS)
-  '@angular/build': 22.3.1
-  '@angular/cli': 22.3.1
-  '@angular/common': 22.3.3
-  '@angular/compiler': 22.3.3
-  '@angular/compiler-cli': 22.3.3
-  '@angular/core': 22.3.3
-  '@angular/platform-browser': 22.3.3
+  '@angular/build': 22.3.2
+  '@angular/cli': 22.3.2
+  '@angular/common': 22.3.4
+  '@angular/compiler': 22.3.4
+  '@angular/compiler-cli': 22.3.4
+  '@angular/core': 22.3.4
+  '@angular/platform-browser': 22.3.4
   rxjs: 7.8.2
   # modules/reviews: Svelte
   svelte: 5.61.0
