@@ -72,10 +72,10 @@ catalog:
   '@axe-core/playwright': 4.14.1
   msw: 3.0.10
   # build and code quality
-  turbo: 2.11.14
-  vite: 8.4.3
-  typescript: 6.0.3
-  svelte-check: 4.8.0
+  turbo: 2.11.17
+  vite: 8.4.4
+  typescript: 7.0.2
+  svelte-check: 4.8.1
   vue-tsc: 3.4.1
   oxlint: 1.98.0
   oxfmt: 0.83.0
