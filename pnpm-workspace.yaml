@@ -28,7 +28,7 @@ catalog:
   '@fontsource-variable/hanken-grotesk': 5.3.1
   # apps/panel: Nuxt
   nuxt: 4.7.1
-  vue: 3.5.47
+  vue: 3.5.48
   # apps/api: NestJS
   '@nestjs/common': 12.6.3
   '@nestjs/core': 12.6.3
@@ -76,7 +76,7 @@ catalog:
   vite: 8.4.3
   typescript: 6.0.3
   svelte-check: 4.8.0
-  vue-tsc: 3.4.1
+  vue-tsc: 3.4.4
   oxlint: 1.98.0
   oxfmt: 0.83.0
   husky: 9.1.7
