@@ -38,9 +38,9 @@ catalog:
   postgres: 4.3.0
   openid-client: 6.9.1
   # apps/dev-idp
-  oidc-provider: 9.16.1
+  oidc-provider: 9.16.3
   # modules/calendar: Solid
-  solid-js: 1.9.21
+  solid-js: 2.0.6
   vite-plugin-solid: 2.11.17
   # modules/booking-form: Angular (rxjs also for NestJS)
   '@angular/build': 22.3.1
@@ -52,8 +52,8 @@ catalog:
   '@angular/platform-browser': 22.3.3
   rxjs: 7.8.2
   # modules/reviews: Svelte
-  svelte: 5.61.0
-  '@sveltejs/vite-plugin-svelte': 7.3.3
+  svelte: 5.63.0
+  '@sveltejs/vite-plugin-svelte': 7.4.0
   # packages/ui
   lit: 3.3.3
   # validation of data and environment variables
