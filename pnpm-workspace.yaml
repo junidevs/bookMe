@@ -68,9 +68,9 @@ catalog:
   vitest: 5.1.2
   '@vitest/browser-playwright': 5.1.2
   '@vitest/coverage-v8': 5.1.2
-  playwright: 1.66.0
+  playwright: 1.66.1
   '@axe-core/playwright': 4.14.1
-  msw: 3.0.10
+  msw: 3.0.13
   # build and code quality
   turbo: 2.11.14
   vite: 8.4.3
